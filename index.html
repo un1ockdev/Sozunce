@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sözünce — Different Languages. New Friendships. One World.</title>
+  <meta name="description" content="Sözünce is a modern language exchange and social networking app for meeting people, practicing languages, messaging, and discovering new friendships worldwide." />
+  <style>
+    :root {
+      --bg: #090512;
+      --bg-2: #12071f;
+      --card: rgba(255,255,255,0.06);
+      --card-2: rgba(255,255,255,0.09);
+      --text: #ffffff;
+      --muted: #cbb9ee;
+      --line: rgba(255,255,255,0.12);
+      --primary: #b45cff;
+      --primary-2: #7c3cff;
+      --accent: #ff7cf7;
+      --gold: #ffce49;
+      --shadow: 0 25px 60px rgba(130, 44, 255, 0.25);
+      --radius: 28px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(180, 92, 255, 0.24), transparent 28%),
+        radial-gradient(circle at 85% 12%, rgba(255, 124, 247, 0.18), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(124, 60, 255, 0.16), transparent 30%),
+        linear-gradient(180deg, #06030d 0%, #0d0618 38%, #12071f 100%);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .glow-orb {
+      position: fixed;
+      inset: auto;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: .22;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { top: -60px; left: -120px; background: #9d42ff; }
+    .orb-2 { right: -120px; top: 260px; background: #ff73de; animation-delay: -4s; }
+    .orb-3 { left: 35%; bottom: -180px; background: #5b35ff; animation-delay: -8s; }
+
+    @keyframes drift {
+      from { transform: translate3d(0,0,0) scale(1); }
+      to   { transform: translate3d(32px,-18px,0) scale(1.08); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 4, 18, 0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -.02em;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(160, 90, 255, .35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: .98rem;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 18px 32px rgba(128, 61, 255, .35);
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 15%, rgba(255,255,255,.22) 50%, transparent 85%);
+      transform: translateX(-120%);
+      animation: shine 4s linear infinite;
+    }
+    @keyframes shine { to { transform: translateX(130%); } }
+    .btn-secondary {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.12);
+      color: white;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.08); }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 86px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 34px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #e7dbff;
+      font-size: .94rem;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 5vw, 5.25rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+      max-width: 700px;
+    }
+    h1 .accent {
+      background: linear-gradient(135deg, #ffffff 0%, #f3d0ff 30%, #d47bff 75%, #9b52ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 22px 0 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .stat {
+      min-width: 150px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.09);
+      box-shadow: var(--shadow);
+    }
+    .stat strong { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: .94rem; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-card,
+    .floating-card {
+      position: absolute;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 30px 70px rgba(77, 28, 177, .4);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+    .phone-card { width: 270px; }
+    .phone-card img { width: 100%; height: auto; display: block; }
+    .card-main {
+      width: min(100%, 580px);
+      padding: 10px;
+      position: relative;
+      transform: translateY(0);
+      animation: floatMain 8s ease-in-out infinite;
+    }
+    .card-main img { border-radius: 22px; }
+    .card-left {
+      width: 210px;
+      left: -22px;
+      bottom: 30px;
+      transform: rotate(-8deg);
+      animation: floatSmall 8s ease-in-out infinite -1.3s;
+    }
+    .card-right {
+      width: 210px;
+      right: -14px;
+      top: 44px;
+      transform: rotate(8deg);
+      animation: floatSmall 8s ease-in-out infinite -2.7s;
+    }
+    .floating-pill {
+      position: absolute;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(17, 7, 32, .78);
+      box-shadow: 0 18px 32px rgba(114, 57, 255, .25);
+      color: #efe5ff;
+      font-weight: 600;
+      font-size: .94rem;
+    }
+    .pill-1 { top: 18px; left: 12px; animation: bob 6s ease-in-out infinite; }
+    .pill-2 { right: 8px; bottom: 24px; animation: bob 6s ease-in-out infinite -2s; }
+    .pill-3 { left: 30px; bottom: 165px; animation: bob 6s ease-in-out infinite -4s; }
+
+    @keyframes floatMain {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes floatSmall {
+      0%,100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+      50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+    }
+    .card-left { --r: -8deg; }
+    .card-right { --r: 8deg; }
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .marquee-wrap {
+      position: relative;
+      z-index: 2;
+      padding: 18px 0 8px;
+    }
+    .marquee {
+      display: flex;
+      gap: 18px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 18px;
+      min-width: max-content;
+      animation: slide 26s linear infinite;
+    }
+    .tag {
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.045);
+      color: #ebdfff;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    section { position: relative; z-index: 2; padding: 84px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+    .section-head .label {
+      color: #d4b7ff;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .8rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 16px auto 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.09);
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(215, 145, 255, .35);
+      background: linear-gradient(180deg, rgba(255,255,255,.095), rgba(255,255,255,.045));
+    }
+    .icon-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, rgba(190, 119, 255, .3), rgba(106, 57, 255, .2));
+      border: 1px solid rgba(255,255,255,.12);
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      letter-spacing: -.02em;
+    }
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+      font-size: .96rem;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .showcase-card {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+    .showcase-card.large { grid-column: span 2; }
+    .showcase-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .download-box {
+      padding: 40px;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,.1);
+      background:
+        radial-gradient(circle at top right, rgba(255, 124, 247, .18), transparent 20%),
+        radial-gradient(circle at left bottom, rgba(124, 60, 255, .18), transparent 26%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .download-box h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 3.1rem); letter-spacing: -.04em; }
+    .download-box p { color: var(--muted); line-height: 1.8; max-width: 760px; margin: 16px auto 0; }
+    .download-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .inline-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 24px;
+      color: #ddcfff;
+      font-size: .95rem;
+    }
+
+    footer {
+      padding: 28px 0 54px;
+      color: var(--muted);
+      position: relative;
+      z-index: 2;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: white; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .showcase { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-card.large { grid-column: auto; }
+      .hero-visual { min-height: 520px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { min-height: 70px; }
+      .nav-links { display: none; }
+      .hero { padding-top: 54px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-visual {
+        min-height: 440px;
+        margin-top: 10px;
+      }
+      .card-main { width: 100%; max-width: 420px; }
+      .card-left, .card-right { width: 145px; }
+      .card-left { left: -4px; bottom: 24px; }
+      .card-right { right: -2px; top: 24px; }
+      .floating-pill { font-size: .83rem; padding: 10px 12px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .download-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/sozunce-icon.webp" alt="Sözünce icon" />
+        <span>Sözünce</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="https://sites.google.com/view/sozunce/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a class="btn btn-primary" href="https://github.com/un1ockdev/Sozunce/releases/latest" target="_blank" rel="noopener">Get APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <div class="eyebrow">🌍 Global language exchange & social connection</div>
+          <h1>Different Languages.<br><span class="accent">New Friendships.</span><br>One World.</h1>
+          <p>
+            Sözünce is a modern social language exchange app designed for discovering language partners,
+            building real connections, and practicing through chat, voice, and community interaction.
+            Meet people worldwide in a polished, vibrant, and mobile-first experience.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/un1ockdev/Sozunce/releases/latest" target="_blank" rel="noopener">Download APK</a>
+            <a class="btn btn-secondary" href="#showcase">See Screenshots</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>11+</strong><span>Core social and language features</span></div>
+            <div class="stat"><strong>2h VIP</strong><span>Complimentary new-user VIP access</span></div>
+            <div class="stat"><strong>Android</strong><span>Release-ready mobile experience</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="floating-pill pill-1">✨ Voice calls</div>
+          <div class="floating-pill pill-2">💜 VIP perks</div>
+          <div class="floating-pill pill-3">🌐 Real connections</div>
+
+          <div class="phone-card card-left">
+            <img src="assets/sozunce-hero-en.webp" alt="Sözünce app screens" />
+          </div>
+          <div class="phone-card card-main">
+            <img src="assets/sozunce-hero-tr.webp" alt="Sözünce promotional banner" />
+          </div>
+          <div class="phone-card card-right">
+            <img src="assets/sozunce-icon.webp" alt="Sözünce app icon" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="container marquee">
+        <div class="marquee-track">
+          <div class="tag">Private Messaging</div>
+          <div class="tag">Voice Calls</div>
+          <div class="tag">Language Discovery</div>
+          <div class="tag">Profile Visitors</div>
+          <div class="tag">VIP Benefits</div>
+          <div class="tag">Smart Privacy Controls</div>
+          <div class="tag">Global Community</div>
+          <div class="tag">Photo & Voice Sharing</div>
+          <div class="tag">Private Messaging</div>
+          <div class="tag">Voice Calls</div>
+          <div class="tag">Language Discovery</div>
+          <div class="tag">Profile Visitors</div>
+          <div class="tag">VIP Benefits</div>
+          <div class="tag">Smart Privacy Controls</div>
+          <div class="tag">Global Community</div>
+          <div class="tag">Photo & Voice Sharing</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label">Features</span>
+          <h2>Everything you need to meet, practice, and connect.</h2>
+          <p>
+            Sözünce combines language discovery, messaging, voice communication, and community features in one smooth and engaging social experience.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="icon-badge">💬</div>
+            <h3>Real-time messaging</h3>
+            <p>Send instant messages, share photos and voice notes, and stay connected in private conversations.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">🎙️</div>
+            <h3>One-on-one voice calls</h3>
+            <p>Practice naturally through clear voice calls and enjoy a more personal way to build connections.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">🔎</div>
+            <h3>Discover people worldwide</h3>
+            <p>Find language partners, filter by interests, and explore global profiles that match your goals.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">✨</div>
+            <h3>VIP advantages</h3>
+            <p>Unlock premium-style features and enjoy complimentary VIP time when joining as a new user.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">🌐</div>
+            <h3>Language-focused social app</h3>
+            <p>Practice languages while building friendships through social interaction rather than isolated drills.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">🛡️</div>
+            <h3>Privacy controls</h3>
+            <p>Manage call permissions, visibility options, and profile access with flexible settings.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">📸</div>
+            <h3>Share your moments</h3>
+            <p>Create posts, interact socially, and make your profile feel alive with expressive content.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon-badge">⚡</div>
+            <h3>Smooth experience</h3>
+            <p>Built with a fast, modern feel, optimized transitions, and a polished mobile-first interface.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label">Showcase</span>
+          <h2>A bold interface crafted for discovery and conversation.</h2>
+          <p>
+            The visual style of Sözünce blends glowing gradients, social energy, and easy navigation into a unique app identity.
+          </p>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase-card large reveal">
+            <img src="assets/sozunce-hero-en.webp" alt="Sözünce English promotional banner" />
+          </div>
+          <div class="showcase-card reveal">
+            <img src="assets/sozunce-hero-tr.webp" alt="Sözünce promotional showcase" />
+          </div>
+          <div class="showcase-card reveal">
+            <img src="assets/sozunce-icon.webp" alt="Sözünce app icon" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="download-box reveal">
+          <h2>Ready to explore a new world of conversation?</h2>
+          <p>
+            Download the latest Android release of Sözünce, sign in with your Google account, and start meeting people from different cultures and languages.
+          </p>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="https://github.com/un1ockdev/Sozunce/releases/latest" target="_blank" rel="noopener">Download Latest APK</a>
+            <a class="btn btn-secondary" href="https://sites.google.com/view/sozunce/privacy-policy" target="_blank" rel="noopener">Read Privacy Policy</a>
+          </div>
+          <div class="inline-meta">
+            <span>✔ Android release</span>
+            <span>✔ English landing page</span>
+            <span>✔ GitHub-ready</span>
+            <span>✔ Smooth animated layout</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Sözünce Technologies. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="https://github.com/un1ockdev/Sozunce/releases/latest" target="_blank" rel="noopener">APK Release</a>
+        <a href="https://sites.google.com/view/sozunce/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
